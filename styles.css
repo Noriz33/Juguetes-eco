@@ -1,0 +1,303 @@
+/* ============================
+   Estilos generales y variables
+   ============================ */
+:root {
+  --bg: #fffdf7;
+  --text: #2b2b2b;
+  --muted: #6b6b6b;
+  --brand: #ff9800;      /* Naranja cálido */
+  --brand-dark: #e07f00;
+  --accent: #4caf50;     /* Verde sustentable */
+  --card: #ffffff;
+  --border: #eaeaea;
+}
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Nunito', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+
+/* ============================
+   Encabezado y navegación
+   ============================ */
+.app-header {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 1rem;
+  align-items: center;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+  background: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+}
+.brand-icon { font-size: 2rem; }
+.brand-text h1 {
+  margin: 0;
+  font-weight: 800;
+  color: var(--brand-dark);
+}
+.subtitle {
+  margin: 0;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.lang-switch .btn {
+  margin-left: .5rem;
+}
+
+.main-nav ul {
+  display: flex;
+  gap: 1rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.main-nav a {
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 700;
+}
+.main-nav a:hover { color: var(--brand-dark); }
+
+/* ============================
+   Secciones
+   ============================ */
+.section {
+  padding: 2rem 1.25rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.section-lead {
+  color: var(--muted);
+  margin-bottom: 1rem;
+}
+
+/* ============================
+   Hero + Impact meter
+   ============================ */
+.hero {
+  background: linear-gradient(180deg, #fff 0%, #fff7e6 100%);
+  border-bottom: 1px solid var(--border);
+}
+.hero-content h2 {
+  margin-top: 0;
+  font-size: 1.8rem;
+  font-weight: 800;
+}
+.hero-lead {
+  font-size: 1.05rem;
+  color: var(--muted);
+}
+
+.impact-meter {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: .75rem;
+  margin: 1rem 0;
+}
+.impact-card {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: .75rem;
+  padding: .75rem 1rem;
+}
+.impact-icon { font-size: 1.5rem; }
+.impact-card h3 { margin: 0; font-size: 1rem; }
+.impact-card p { margin: 0; font-weight: 800; font-size: 1.25rem; color: var(--accent); }
+.goal { color: var(--muted); }
+
+/* ============================
+   Cards y botones
+   ============================ */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: .75rem;
+  padding: 1rem;
+  margin: 1rem 0;
+}
+.btn {
+  background: var(--brand);
+  color: #fff;
+  border: none;
+  border-radius: .5rem;
+  padding: .6rem .9rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.btn:hover { background: var(--brand-dark); }
+.status { margin-top: .5rem; color: var(--accent); font-weight: 700; }
+
+/* ============================
+   Centro Familiar
+   ============================ */
+.role-select {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.role-btn {
+  display: grid;
+  place-items: center;
+  gap: .25rem;
+  width: 180px;
+  height: 120px;
+  font-size: 1.8rem;
+  border: 1px solid var(--border);
+  border-radius: .75rem;
+  background: #fff;
+  cursor: pointer;
+}
+.role-btn span { font-size: .95rem; font-weight: 700; color: var(--text); }
+.role-btn:hover { border-color: var(--brand-dark); }
+
+.family-actions {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.join-family input {
+  padding: .5rem .75rem;
+  border: 1px solid var(--border);
+  border-radius: .5rem;
+}
+
+/* ============================
+   Catálogo
+   ============================ */
+.filters {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+}
+.item-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: .75rem;
+  padding: .75rem;
+  display: grid;
+  gap: .5rem;
+}
+.item-icon {
+  font-size: 2rem;
+  width: 100%;
+  text-align: center;
+}
+.item-title { font-weight: 800; margin: 0; }
+.item-meta { color: var(--muted); font-size: .9rem; }
+.item-tags {
+  display: flex;
+  gap: .5rem;
+  flex-wrap: wrap;
+}
+.tag {
+  background: #f1f1f1;
+  border-radius: .5rem;
+  padding: .2rem .5rem;
+  font-size: .8rem;
+  font-weight: 700;
+}
+
+/* ============================
+   Perfil y tabla de líderes
+   ============================ */
+.profile-card {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  gap: 1rem;
+  align-items: center;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: .75rem;
+  padding: 1rem;
+}
+.avatar {
+  font-size: 3rem;
+  display: grid;
+  place-items: center;
+  background: #fff7e6;
+  border-radius: .75rem;
+}
+.badges { display: flex; gap: .5rem; font-size: 1.2rem; }
+
+.leaderboard {
+  width: 100%;
+  border-collapse: collapse;
+}
+.leaderboard th, .leaderboard td {
+  border: 1px solid var(--border);
+  padding: .5rem .75rem;
+  text-align: left;
+}
+.leaderboard th {
+  background: #fff7e6;
+  font-weight: 800;
+}
+
+/* ============================
+   Panel de impacto
+   ============================ */
+.impact-panel {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: .75rem;
+}
+.impact-stat {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: .75rem;
+  padding: .75rem 1rem;
+}
+.impact-stat h3 { margin: 0; font-size: 1rem; }
+.impact-stat p { margin: 0; font-weight: 800; font-size: 1.25rem; color: var(--accent); }
+
+/* ============================
+   Pie de página
+   ============================ */
+.app-footer {
+  border-top: 1px solid var(--border);
+  padding: 1rem 1.25rem;
+  text-align: center;
+  color: var(--muted);
+}
+.foot-note { font-size: .9rem; }
+
+/* ============================
+   Responsivo
+   ============================ */
+@media (max-width: 768px) {
+  .impact-meter, .impact-panel {
+    grid-template-columns: 1fr;
+  }
+  .app-header {
+    grid-template-columns: 1fr;
+    gap: .5rem;
+  }
+}

@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="es" data-lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Juguetes para todos | Nicola</title>
+
+  <!-- Fuente amigable y accesible -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- =========================
+       ENCABEZADO + NAVEGACIÓN
+       ========================= -->
+  <header class="app-header">
+    <div class="brand">
+      <!-- Ícono de marca simple (emoji) para mantener estética infantil -->
+      <span class="brand-icon">🧸</span>
+      <div class="brand-text">
+        <h1 data-i18n="brand">Juguetes para todos</h1>
+        <p class="subtitle" data-i18n="subtitle">Darle una segunda vida a los juguetes</p>
+      </div>
+    </div>
+
+    <!-- Selector de idioma ES/EN -->
+    <div class="lang-switch">
+      <button class="btn" data-lang-btn="es">ES</button>
+      <button class="btn" data-lang-btn="en">EN</button>
+    </div>
+
+    <!-- Menú principal -->
+    <nav class="main-nav">
+      <ul>
+        <li><a href="#home" data-i18n="nav_home">Inicio</a></li>
+        <li><a href="#family" data-i18n="nav_family">Centro Familiar</a></li>
+        <li><a href="#catalog" data-i18n="nav_catalog">Catálogo</a></li>
+        <li><a href="#profile" data-i18n="nav_profile">Perfil</a></li>
+        <li><a href="#impact" data-i18n="nav_impact">Impacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- =========================
+       SECCIÓN: HERO + MISIÓN
+       ========================= -->
+  <section id="home" class="section hero">
+    <div class="hero-content">
+      <h2 data-i18n="hero_title">Un ecosistema circular para que cada juguete tenga una segunda historia</h2>
+      <p class="hero-lead" data-i18n="hero_lead">
+        Creamos una comunidad sustentable para la próxima generación: segura, divertida y responsable.
+      </p>
+
+      <!-- Medidor de impacto (simulado) -->
+      <div class="impact-meter">
+        <div class="impact-card">
+          <span class="impact-icon">♻️</span>
+          <div>
+            <h3 data-i18n="impact_toys">Juguetes reutilizados</h3>
+            <p id="impactToys">0</p>
+          </div>
+        </div>
+        <div class="impact-card">
+          <span class="impact-icon">🧩</span>
+          <div>
+            <h3 data-i18n="impact_plastic">Plástico desviado (kg)</h3>
+            <p id="impactPlastic">0</p>
+          </div>
+        </div>
+        <div class="impact-card">
+          <span class="impact-icon">🌍</span>
+          <div>
+            <h3 data-i18n="impact_co2">CO₂ ahorrado (kg)</h3>
+            <p id="impactCO2">0</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Objetivo SMART 2028 -->
+      <p class="goal" data-i18n="goal_2028">
+        Objetivo 2028: llegar a 500,000 hogares y evitar que 2,000,000 de juguetes terminen en vertederos.
+      </p>
+    </div>
+  </section>
+
+  <!-- =========================
+       SECCIÓN: CENTRO FAMILIAR
+       ========================= -->
+  <section id="family" class="section">
+    <h2 data-i18n="family_title">Centro Familiar</h2>
+    <p class="section-lead" data-i18n="family_lead">
+      Crea o únete a una familia con un código de 5 dígitos. Los padres verifican y aprueban las acciones.
+    </p>
+
+    <!-- Paso 1: ¿Padre o Niño? -->
+    <div class="card">
+      <h3 data-i18n="family_role_title">¿Eres padre/madre o niño/a?</h3>
+      <div class="role-select">
+        <!-- Íconos en lugar de fotos reales -->
+        <button class="role-btn" data-role="parent">
+          👨‍👩‍👧‍👦
+          <span data-i18n="role_parent">Padre/Madre (Administrador)</span>
+        </button>
+        <button class="role-btn" data-role="child">
+          🧒
+          <span data-i18n="role_child">Niño/a (Protegido)</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Paso 2: Crear o unirse a familia -->
+    <div class="card">
+      <h3 data-i18n="family_join_title">Crear o unirse a una familia</h3>
+      <div class="family-actions">
+        <button class="btn" id="createFamilyBtn" data-i18n="family_create">Crear familia</button>
+        <div class="join-family">
+          <input type="text" id="familyCodeInput" maxlength="5" placeholder="Código (5 dígitos)" />
+          <button class="btn" id="joinFamilyBtn" data-i18n="family_join">Unirse</button>
+        </div>
+      </div>
+      <p class="hint" data-i18n="family_hint">
+        El líder de familia puede expulsar miembros no autorizados. Se requiere teléfono de adulto verificado.
+      </p>
+      <div id="familyStatus" class="status"></div>
+    </div>
+
+    <!-- Apretón de manos parental (aprobación) -->
+    <div class="card">
+      <h3 data-i18n="handshake_title">Apretón de manos parental</h3>
+      <p data-i18n="handshake_desc">
+        Antes de finalizar cualquier intercambio o venta, el padre/madre aprueba digitalmente la acción.
+      </p>
+      <button class="btn" id="requestApprovalBtn" data-i18n="handshake_request">Solicitar aprobación</button>
+      <div id="approvalStatus" class="status"></div>
+    </div>
+
+    <!-- Zonas seguras de intercambio -->
+    <div class="card">
+      <h3 data-i18n="safezones_title">Zonas seguras de intercambio</h3>
+      <p data-i18n="safezones_desc">
+        Usa bibliotecas y centros comunitarios como puntos oficiales de encuentro.
+      </p>
+    </div>
+  </section>
+
+  <!-- =========================
+       SECCIÓN: CATÁLOGO
+       ========================= -->
+  <section id="catalog" class="section">
+    <h2 data-i18n="catalog_title">Catálogo</h2>
+    <p class="section-lead" data-i18n="catalog_lead">
+      Explora juguetes para donar, intercambiar o vender. Usa filtros para encontrar lo que necesitas.
+    </p>
+
+    <!-- Filtros -->
+    <div class="filters">
+      <label>
+        <span data-i18n="filter_type">Tipo:</span>
+        <select id="filterType">
+          <option value="all" data-i18n="filter_all">Todos</option>
+          <option value="donate" data-i18n="filter_donate">Donar</option>
+          <option value="swap" data-i18n="filter_swap">Intercambiar</option>
+          <option value="sell" data-i18n="filter_sell">Vender</option>
+        </select>
+      </label>
+      <label>
+        <span data-i18n="filter_condition">Condición:</span>
+        <select id="filterCondition">
+          <option value="all" data-i18n="filter_all">Todos</option>
+          <option value="perfect" data-i18n="cond_perfect">Perfecto</option>
+          <option value="good" data-i18n="cond_good">Bueno</option>
+          <option value="love" data-i18n="cond_love">Necesita amor</option>
+        </select>
+      </label>
+      <button class="btn" id="applyFiltersBtn" data-i18n="filter_apply">Aplicar filtros</button>
+    </div>
+
+    <!-- Listado de juguetes (simulado) -->
+    <div id="catalogList" class="grid"></div>
+  </section>
+
+  <!-- =========================
+       SECCIÓN: PERFIL GAMIFICADO
+       ========================= -->
+  <section id="profile" class="section">
+    <h2 data-i18n="profile_title">Perfil y logros</h2>
+    <p class="section-lead" data-i18n="profile_lead">
+      Gana insignias por donar, intercambiar y vender. Sube de nivel para desbloquear beneficios.
+    </p>
+
+    <!-- Resumen de perfil (ícono en lugar de foto) -->
+    <div class="profile-card">
+      <div class="avatar">🧸</div>
+      <div class="profile-info">
+        <h3 id="profileName">Usuario Demo</h3>
+        <p id="profileLevel" data-i18n="profile_level">Nivel: Confiable</p>
+        <div class="badges" id="badgeList">
+          <!-- Insignias simuladas -->
+          <span class="badge" title="Héroe verificado">✅</span>
+          <span class="badge" title="Donador">🎁</span>
+          <span class="badge" title="Intercambiador">🔄</span>
+          <span class="badge" title="Vendedor">💰</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tabla de líderes -->
+    <div class="card">
+      <h3 data-i18n="leaderboard_title">Tabla de líderes</h3>
+      <table class="leaderboard">
+        <thead>
+          <tr>
+            <th data-i18n="lb_user">Usuario</th>
+            <th data-i18n="lb_donations">Donaciones</th>
+            <th data-i18n="lb_swaps">Intercambios</th>
+            <th data-i18n="lb_sales">Ventas</th>
+          </tr>
+        </thead>
+        <tbody id="leaderboardBody">
+          <!-- Filas generadas por JS -->
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- =========================
+       SECCIÓN: PANEL DE IMPACTO
+       ========================= -->
+  <section id="impact" class="section">
+    <h2 data-i18n="impact_title">Panel de impacto</h2>
+    <p class="section-lead" data-i18n="impact_lead">
+      Transparencia en tiempo real: juguetes reutilizados, plástico desviado y CO₂ ahorrado.
+    </p>
+
+    <div class="impact-panel">
+      <div class="impact-stat">
+        <span>♻️</span>
+        <div>
+          <h3 data-i18n="impact_toys">Juguetes reutilizados</h3>
+          <p id="panelToys">0</p>
+        </div>
+      </div>
+      <div class="impact-stat">
+        <span>🧩</span>
+        <div>
+          <h3 data-i18n="impact_plastic">Plástico desviado (kg)</h3>
+          <p id="panelPlastic">0</p>
+        </div>
+      </div>
+      <div class="impact-stat">
+        <span>🌍</span>
+        <div>
+          <h3 data-i18n="impact_co2">CO₂ ahorrado (kg)</h3>
+          <p id="panelCO2">0</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================
+       PIE DE PÁGINA
+       ========================= -->
+  <footer class="app-footer">
+    <p>© 2026 Pendiente — <span data-i18n="footer_rights">Comunidad sustentable</span></p>
+    <p class="foot-note" data-i18n="footer_note">
+      Modelo Freemium: funciones básicas gratuitas. Boosts y Buzz parental opcionales.
+    </p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="i18n.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
